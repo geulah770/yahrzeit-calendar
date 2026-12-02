@@ -131,7 +131,6 @@ h1 {
   min-width: 0;
   transition: border-color .15s, box-shadow .15s;
 }
-.card.done { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
 .copyarea {
   display: block;
@@ -142,7 +141,7 @@ h1 {
   text-align: right;
   background: none;
   border: 0;
-  padding: 16px 16px 10px;
+  padding: 16px 16px 12px;
 }
 .mhead {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
@@ -182,15 +181,6 @@ li.row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .tag.yz { background: var(--yz-soft); color: var(--yz); }
 .tag.bd { background: var(--bd-soft); color: var(--bd); }
 
-.foot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 10px 12px;
-  border-top: 1px solid var(--line);
-  background: var(--surface-2);
-}
-.foot .btn { width: 100%; min-height: 44px; font-size: .95rem; padding: 0 10px; }
 .btn.cp { background: var(--surface); }
 .btn.wa { background: #25d366; border-color: #25d366; color: #06240f; }
 .btn.wa:hover { filter: brightness(1.06); border-color: #25d366; }
@@ -256,9 +246,8 @@ li.row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   <header>
     <div>
       <h1>לוח יורצייט וימי הולדת</h1>
-      <p class="sub">לחיצה על שורה פותחת שליחה של השורה הזאת בוואטסאפ, ואז בוחרים את איש הקשר. בתחתית כל חודש אפשר להעתיק או לשלוח את החודש כולו.</p>
+      <p class="sub">לחיצה על שורה פותחת שליחה של השורה הזאת בוואטסאפ, ואז בוחרים את איש הקשר.</p>
     </div>
-    <button class="btn primary" id="copyAll" type="button">העתק את כל השנה</button>
   </header>
   <main class="grid" id="grid"></main>
 </div>
@@ -506,41 +495,9 @@ blocks.forEach(function (b) {
   btn.appendChild(ul);
   card.appendChild(btn);
 
-  var foot = mk("div", "foot");
-  var cp = mk("button", "btn cp", "העתק");
-  cp.type = "button";
-  foot.appendChild(cp);
-  var wa = mk("button", "btn wa", "שלח בוואטסאפ");
-  wa.type = "button";
-  foot.appendChild(wa);
-  wa.addEventListener("click", function () { shareWa(b.text); });
-  card.appendChild(foot);
-
-  function doCopy() {
-    copyText(b.text).then(function (ok) {
-      if (ok) {
-        card.classList.add("done");
-        cp.textContent = "הועתק ✓";
-        toast("חודש " + b.title + " הועתק");
-        setTimeout(function () {
-          card.classList.remove("done");
-          cp.textContent = "העתק";
-        }, 2500);
-      } else {
-        toast("ההעתקה נחסמה, אפשר לסמן ולהעתיק ידנית");
-      }
-    });
-  }
-  cp.addEventListener("click", doCopy);
-
   grid.appendChild(card);
 });
 
-document.getElementById("copyAll").addEventListener("click", function () {
-  copyText(RAW).then(function (ok) {
-    toast(ok ? "כל השנה הועתקה" : "ההעתקה נחסמה בדפדפן זה");
-  });
-});
 </script>
 </body>
 </html>
